@@ -1,4 +1,4 @@
 irc.conf
 weechat.log
-logs/*
+.weechat/logs/*
 
