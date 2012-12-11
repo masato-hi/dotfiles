@@ -58,4 +58,6 @@ autocmd FileType * setl formatoptions-=ro
 " Ctrl+Nでnumber/nonumberを切り替え
 nnoremap <C-n> :set nonumber!<CR>
 
+" neocomplcacheの設定をinclude
+source ~/.vim/neocomplcache.vim
 
