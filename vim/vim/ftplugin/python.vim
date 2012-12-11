@@ -14,3 +14,5 @@ setl colorcolumn=80
 setl foldmethod=indent
 setl foldlevel=99
 
+let python_highlight_all = 1
+

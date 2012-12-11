@@ -6,7 +6,7 @@ call vundle#rc()
 Bundle 'vim-ruby/vim-ruby'
 Bundle 'Shougo/unite.vim'
 Bundle 'thinca/vim-quickrun'
-Bundle 'mitechie/pyflakes-pathogen'
+Bundle 'python.vim'
 
 filetype plugin indent on
 
