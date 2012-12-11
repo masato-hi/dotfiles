@@ -74,4 +74,6 @@ set shiftwidth=2
 
 autocmd FileType * setl formatoptions-=ro
 
+nnoremap <C-n> :set nonumber!<CR>
+
 
