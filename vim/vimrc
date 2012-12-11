@@ -58,6 +58,10 @@ source ~/.vim/neocomplcache.vim
 " vundleの設定をinclude
 source ~/.vim/vundle.vim
 
+" タブを可視化
+set list
+set listchars=tab:>\ ,trail:_
+
 " Ctrl+Nでnumber/nonumberを切り替え
 nnoremap <C-n> :set nonumber!<CR>
 
