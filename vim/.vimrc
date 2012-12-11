@@ -47,7 +47,10 @@ set wrap
 set backspace=indent,eol,start
 
 " タブをスペース4文字に展開
-set tabstop=4
+set expandtab
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
 
 " autocmd FileType python setl autoindent
 " autocmd FileType python setl smartindent cinwords=if,elif,else,for,while,try,except,finally,def,class
