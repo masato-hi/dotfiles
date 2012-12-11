@@ -61,3 +61,7 @@ nnoremap <C-n> :set nonumber!<CR>
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
 
+" vundleの設定をinclude
+source ~/.vim/vundle.vim
+
+
