@@ -8,7 +8,6 @@ setl autoindent
 setl nosmartindent
 setl cindent
 setl textwidth=80
-setl colorcolumn=80
 
 " Folding
 setl foldmethod=indent
