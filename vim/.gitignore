@@ -1,4 +1,4 @@
 .netrwhist
 .vundle
-bundle/*
+vim/bundle/*
 
