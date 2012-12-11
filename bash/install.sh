@@ -11,6 +11,7 @@ for dotfile in `ls . | grep -v install.sh`; do
   target="."$dotfile
   TARGET_PATH="$HOME/$target" 
   if [ -e "$TARGET_PATH" ]; then
+    rm -rf "$BACKUPS_DIR/$target"
     cp -rf "$TARGET_PATH" "$BACKUPS_DIR/$target"
     rm -f "$TARGET_PATH"
   fi
