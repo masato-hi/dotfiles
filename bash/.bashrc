@@ -86,11 +86,11 @@ function bash_color()
 {
     # Black 0;30 Dark Gray 1;30 Blue 0;34 Light Blue 1;34 Green 0;32 Light Green 1;32 Cyan 0;36 Light Cyan 1;36
     # Red 0;31 Light Red 1;31 Purple 0;35 Light Purple 1;35 Brown 0;33 Yellow 1;33 Light Gray 0;37 White 1;37
-    PS1="${debian_chroot:+($debian_chroot)}\[\033[0;32m\]\u\[\033[1;37m\]@\[\033[1;34m\]\h\[\033[1;35m\][\t]\[\033[1;34m\]:\w"
+    PS1="${debian_chroot:+($debian_chroot)}\[\033[0;32m\]\u\[\033[1;37m\]@\[\033[1;34m\]\h\[\033[0;33m\][\t]\[\033[1;34m\]:\w"
     if [ "$GIT_PS1_SHOWDIRTYSTATE" = true ]; then
-        PS1=$PS1"\[\033[31m\]$(__git_ps1)\[\033[00m\]\[\033[00m\]\$ "
+        PS1=$PS1"\[\033[0;31m\]$(__git_ps1 " (%s)")\[\033[1;35m\]\$\[\033[00m\] "
     else
-        PS1=$PS1"\[\033[00m\]\$ "
+        PS1=$PS1"\[\033[1;35m\]\$\[\033[00m\] "
     fi
 }
 
