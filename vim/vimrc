@@ -52,16 +52,17 @@ set tabstop=2
 set softtabstop=2
 set shiftwidth=2
 
-" コメント行の上下の行に追加した時コメント行としない
-autocmd FileType * setl formatoptions-=ro
-
-" Ctrl+Nでnumber/nonumberを切り替え
-nnoremap <C-n> :set nonumber!<CR>
-
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
 
 " vundleの設定をinclude
 source ~/.vim/vundle.vim
+
+" Ctrl+Nでnumber/nonumberを切り替え
+nnoremap <C-n> :set nonumber!<CR>
+
+" コメント行の上下の行に追加した時コメント行としない
+autocmd FileType * setl formatoptions-=ro
+
 
 
