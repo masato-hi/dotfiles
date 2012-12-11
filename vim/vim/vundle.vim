@@ -5,6 +5,8 @@ call vundle#rc()
 
 Bundle 'vim-ruby/vim-ruby'
 Bundle 'Shougo/unite.vim'
+Bundle 'thinca/vim-quickrun'
+
 
 filetype plugin indent on
 
