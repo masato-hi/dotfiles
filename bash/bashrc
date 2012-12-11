@@ -161,4 +161,7 @@ PATH=$PATH:$HOME/.rvm/bin
 
 [[ -s $HOME/.pythonbrew/etc/bashrc ]] && source $HOME/.pythonbrew/etc/bashrc
 
+if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
+    PATH=$PATH:"$HOME/Applications/android-sdk/platform-tools"
+fi
 
