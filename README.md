@@ -9,5 +9,7 @@ Thanks
 ============
   * https://github.com/git/git
   * https://github.com/Shougo/neocomplcache
+  * https://github.com/gmarik/vundle
+  * https://github.com/vim-ruby/vim-ruby
 
 
