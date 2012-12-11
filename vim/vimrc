@@ -52,28 +52,10 @@ set tabstop=2
 set softtabstop=2
 set shiftwidth=2
 
-" autocmd FileType python setl autoindent
-" autocmd FileType python setl smartindent cinwords=if,elif,else,for,while,try,except,finally,def,class
-"autocmd FileType python setl tabstop=8 expandtab shiftwidth=4 softtabstop=4
-"
-"autocmd FileType ruby setl tabstop=8 expandtab shiftwidth=2 softtabstop=2
-"
-"autocmd FileType html setl tabstop=8 expandtab shiftwidth=4 softtabstop=4
-"
-"syntax on
-"" filetype plugin indent on
-"let python_highlight_all = 1
-"
-"filetype plugin on
-"
-" let g:pydiction_location = '~/.vim/pydiction-1.2/complete-dict'
-
-" if has("autocmd")
-"    autocmd FileType python set complete+=k~/.vim/pydiction-1.2 iskeyword+=.,(
-"    endif
-
+" コメント行の上下の行に追加した時コメント行としない
 autocmd FileType * setl formatoptions-=ro
 
+" Ctrl+Nでnumber/nonumberを切り替え
 nnoremap <C-n> :set nonumber!<CR>
 
 
