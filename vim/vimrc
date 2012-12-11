@@ -58,6 +58,9 @@ source ~/.vim/neocomplcache.vim
 " vundleの設定をinclude
 source ~/.vim/vundle.vim
 
+" 左右のカーソル移動で行間移動可能にする。
+set whichwrap=b,s,<,>,[,]
+
 " タブを可視化
 set list
 set listchars=tab:>\ ,trail:_
