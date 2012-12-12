@@ -1,3 +1,6 @@
+" カラースキーム設定
+set background=dark
+colorscheme desert
 
 " vim の独自拡張機能を使う(viとの互換性をとらない)
 set nocompatible
@@ -48,15 +51,18 @@ set backspace=indent,eol,start
 
 " タブをスペース4文字に展開
 set expandtab
-set tabstop=2
-set softtabstop=2
-set shiftwidth=2
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
 
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
 
 " vundleの設定をinclude
 source ~/.vim/vundle.vim
+
+" indent_guidesの設定をinclude
+source ~/.vim/indent_guides.vim
 
 " 左右のカーソル移動で行間移動可能にする。
 set whichwrap=b,s,<,>,[,]
@@ -70,7 +76,4 @@ nnoremap <C-n> :set nonumber!<CR>
 
 " コメント行の上下の行に追加した時コメント行としない
 autocmd FileType * setl formatoptions-=ro
-
-set background=dark
-colorscheme desert
 

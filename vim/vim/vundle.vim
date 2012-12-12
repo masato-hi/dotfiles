@@ -9,6 +9,7 @@ Bundle 'thinca/vim-quickrun'
 Bundle 'python.vim'
 Bundle 'Solarized'
 Bundle 'desert.vim'
+Bundle 'nathanaelkane/vim-indent-guides'
 
 filetype plugin indent on
 
