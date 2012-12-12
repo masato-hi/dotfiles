@@ -51,9 +51,9 @@ set backspace=indent,eol,start
 
 " タブをスペース4文字に展開
 set expandtab
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
 
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
