@@ -73,3 +73,14 @@ let g:neocomplcache_omni_patterns.php = '[^. \t]->\h\w*\|\h\w*::'
 let g:neocomplcache_omni_patterns.c = '\%(\.\|->\)\h\w*'
 let g:neocomplcache_omni_patterns.cpp = '\h\w*\%(\.\|->\)\h\w*\|\h\w*::'
 
+" 補完候補の数
+let g:neocomplcache_max_list = 20
+" 1番目の候補を自動選択
+let g:neocomplcache_enable_auto_select = 1
+" 補完候補が表示されている場合は確定。そうでない場合は改行
+inoremap <expr><CR>  pumvisible() ? neocomplcache#close_popup() : "<CR>"
+" 大文字小文字無視
+let g:neocomplcache_enable_ignore_case = 1
+" 補完をキャンセル
+inoremap <expr><C-c>  neocomplcache#cancel_popup()
+
