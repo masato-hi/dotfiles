@@ -71,5 +71,6 @@ nnoremap <C-n> :set nonumber!<CR>
 " コメント行の上下の行に追加した時コメント行としない
 autocmd FileType * setl formatoptions-=ro
 
-
+set background=dark
+colorscheme desert
 
