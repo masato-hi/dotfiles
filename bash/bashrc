@@ -67,7 +67,7 @@ fi
 
 # using bash_completion
 __BASH_COMPLETION=false
-if [ -e "$BASH_COMPLETION_DIR" -o -e "$BASH_COMPLETION_COMPAT_DIR" ]; then
+if [ -n "$BASH_COMPLETION_DIR" -o -n "$BASH_COMPLETION_COMPAT_DIR" ]; then
     __BASH_COMPLETION=true
 fi
 
