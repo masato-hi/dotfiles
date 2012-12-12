@@ -64,6 +64,9 @@ source ~/.vim/vundle.vim
 " indent_guidesの設定をinclude
 source ~/.vim/indent_guides.vim
 
+" pydictionの設定をinclude
+source ~/.vim/pydiction.vim
+
 " 左右のカーソル移動で行間移動可能にする。
 set whichwrap=b,s,<,>,[,]
 
