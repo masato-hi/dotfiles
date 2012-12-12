@@ -8,16 +8,11 @@ let g:indent_guides_auto_colors = 0
 " let g:indent_guides_color_change_percent = 10
 
 " IndentGuideの色を設定
-hi IndentGuidesOdd  ctermbg=darkgrey
-hi IndentGuidesEven ctermbg=lightgrey
+hi IndentGuidesOdd  ctermbg=grey
+hi IndentGuidesEven ctermbg=darkgrey
 
-" インデントの色
-" autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd ctermbg=darkgrey guibg=darkgrey ctermbg=3
-
-" 二段階目のインデントの色
-" autocmd VimEnter,Colorscheme * :hi IndentGuidesEven ctermbg=lightgrey guibg=lightgrey ctermbg=4
-
-let g:indent_guides_start_level = 1
+" 2段階目のインデントから色を付ける
+let g:indent_guides_start_level = 2
 
 "インデントの色付け幅
 let g:indent_guides_guide_size = 1
