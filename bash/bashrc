@@ -131,6 +131,7 @@ fi
 #alias l='ls -CF'
 alias df='df -h'
 alias du='du -h'
+alias sudo='sudo -H'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
