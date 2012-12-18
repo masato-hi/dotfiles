@@ -58,8 +58,8 @@ set shiftwidth=2
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
 
-" vundleの設定をinclude
-source ~/.vim/vundle.vim
+" neobundleの設定をinclude
+source ~/.vim/neobundle.vim
 
 " indent_guidesの設定をinclude
 source ~/.vim/indent_guides.vim
