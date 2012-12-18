@@ -4,9 +4,8 @@ set nocompatible
 
 if has('vim_starting')
   set runtimepath+=~/.vim/bundle/neobundle.vim/
+  call neobundle#rc(expand('~/.vim/bundle/'))
 endif
-
-call neobundle#rc(expand('~/.vim/bundle/'))
 
 NeoBundle 'vim-ruby/vim-ruby'
 NeoBundle 'Shougo/unite.vim'
@@ -16,6 +15,7 @@ NeoBundle 'Pydiction'
 NeoBundle 'Solarized'
 NeoBundle 'desert.vim'
 NeoBundle 'nathanaelkane/vim-indent-guides'
+NeoBundle 'tpope/vim-rails'
 
 filetype plugin indent on
 
