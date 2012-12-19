@@ -16,6 +16,7 @@ NeoBundle 'Solarized'
 NeoBundle 'desert.vim'
 NeoBundle 'nathanaelkane/vim-indent-guides'
 NeoBundle 'tpope/vim-rails'
+NeoBundle 'scrooloose/nerdtree'
 
 " Installation check.
 if neobundle#exists_not_installed_bundles()
