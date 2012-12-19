@@ -10,7 +10,7 @@ Installation
   ```
 
   ```
-  git clone https://github.com/gmarik/vundle.git ~/.vim/bundle/vundle
+  git clone git://github.com/Shougo/neobundle.vim ~/.vim/bundle/neobundle.vim
   ```
 
   ```
