@@ -53,13 +53,12 @@ set backspace=indent,eol,start
 set expandtab
 set tabstop=2
 set softtabstop=2
-set shiftwidth=2
 
 " neocomplcacheの設定をinclude
 source ~/.vim/neocomplcache.vim
 
-" vundleの設定をinclude
-source ~/.vim/vundle.vim
+" neobundleの設定をinclude
+source ~/.vim/neobundle.vim
 
 " indent_guidesの設定をinclude
 source ~/.vim/indent_guides.vim
@@ -79,4 +78,9 @@ nnoremap <C-n> :set nonumber!<CR>
 
 " コメント行の上下の行に追加した時コメント行としない
 autocmd FileType * setl formatoptions-=ro
+
+" 改行時のオートインデントを無効にする
+filetype indent off
+set noautoindent
+
 
