@@ -160,9 +160,18 @@ export PROMPT_COMMAND=prompt_command
 # Add RVM to PATH for scripting
 PATH=$PATH:$HOME/.rvm/bin
 
+# add pythonbrew path
 [[ -s $HOME/.pythonbrew/etc/bashrc ]] && source $HOME/.pythonbrew/etc/bashrc
 
+# add android tools path
 if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
     PATH=$PATH:"$HOME/Applications/android-sdk/platform-tools"
 fi
+
+# add git-tasukete's path
+# https://github.com/rosylilly/git-tasukete
+if [ -d "$HOME/.git-tasukete" ]; then
+    PATH=$PATH:"$HOME/.git-tasukete"
+fi
+
 
