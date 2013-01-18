@@ -18,6 +18,7 @@ NeoBundle 'nathanaelkane/vim-indent-guides'
 NeoBundle 'tpope/vim-rails'
 NeoBundle 'scrooloose/nerdtree'
 NeoBundle 'motemen/git-vim'
+NeoBundle 'yuratomo/w3m.vim'
 
 " Installation check.
 if neobundle#exists_not_installed_bundles()
