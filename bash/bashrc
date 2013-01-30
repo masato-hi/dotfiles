@@ -157,6 +157,11 @@ function prompt_command()
 # editor
 export EDITOR=`which vim`
 
+# history
+HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S  ";
+HISTSIZE=10000
+HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
+
 # pre execute show prompt
 export PROMPT_COMMAND=prompt_command
 
