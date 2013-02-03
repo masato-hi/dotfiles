@@ -80,7 +80,7 @@ let g:neocomplcache_enable_auto_select = 1
 " 補完候補が表示されている場合は確定。そうでない場合は改行
 inoremap <expr><CR>  pumvisible() ? neocomplcache#close_popup() : "<CR>"
 " 大文字小文字無視
-let g:neocomplcache_enable_ignore_case = 1
+let g:neocomplcache_enable_ignore_case = 0
 " 補完をキャンセル
 inoremap <expr><C-c>  neocomplcache#cancel_popup()
 
