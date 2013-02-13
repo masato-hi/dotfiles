@@ -8,6 +8,9 @@
 # initialize pathes
 PATH="$HOME"/bin:/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
+# add homebrew path
+[[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
+
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
 HISTCONTROL=$HISTCONTROL${HISTCONTROL+:}ignoredups
@@ -63,6 +66,11 @@ fi
 # inclide bash_completion
 if [ -f /opt/local/etc/profile.d/bash_completion.sh ]; then
     source /opt/local/etc/profile.d/bash_completion.sh
+fi
+
+# inclide bash_completion
+if [ -f `brew --prefix`/etc/bash_completion ]; then
+    source `brew --prefix`/etc/bash_completion
 fi
 
 # using bash_completion
@@ -180,6 +188,8 @@ fi
 # https://github.com/rosylilly/git-tasukete
 if [ -d "$HOME/.git-tasukete" ]; then
     PATH=$PATH:"$HOME/.git-tasukete"
+    alias git-tasukete='git 助けて'
+    alias tasukete='git 助けて'
 fi
 
 
