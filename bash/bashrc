@@ -192,4 +192,7 @@ if [ -d "$HOME/.git-tasukete" ]; then
     alias tasukete='git 助けて'
 fi
 
+# add git aliases
+alias git-diff="git diff --word-diff-regex='\\w+|[^[:space:]]'"
+alias git-graph="git log --graph --date=iso --all --pretty=format:'%h %Cgreen%ad %Cblue%cn %Creset%s %Cred%d'"
 
