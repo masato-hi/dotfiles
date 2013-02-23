@@ -69,8 +69,10 @@ if [ -f /opt/local/etc/profile.d/bash_completion.sh ]; then
 fi
 
 # inclide bash_completion
-if [ -f `brew --prefix`/etc/bash_completion ]; then
-    source `brew --prefix`/etc/bash_completion
+if [ "`which brew`" != "" ]; then
+    if [ -f "`brew --prefix`/etc/bash_completion" ]; then
+        source `brew --prefix`/etc/bash_completion
+    fi
 fi
 
 # using bash_completion
