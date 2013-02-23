@@ -126,7 +126,7 @@ esac
 if [ ! "`uname`" == "Linux" ]; then
     alias ls='ls -G'
 fi
- 
+
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
@@ -146,6 +146,11 @@ alias sudo='sudo -H'
 # measure mosh locales error
 if [ "`which mosh`" != "" ]; then
     alias mosh='LC_ALL=en_US.UTF-8 mosh'
+fi
+
+# byobu
+if [ "`which byobu-screen`" != "" ]; then
+    alias byobu='byobu-screen'
 fi
 
 # Alias definitions.
