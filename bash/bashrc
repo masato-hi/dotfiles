@@ -143,6 +143,11 @@ alias df='df -h'
 alias du='du -h'
 alias sudo='sudo -H'
 
+# measure mosh locales error
+if [ "`which mosh`" != "" ]; then
+    alias mosh='LC_ALL=en_US.UTF-8 mosh'
+fi
+
 # Alias definitions.
 # You may want to put all your additions into a separate file like
 # ~/.bash_aliases, instead of adding them here directly.
