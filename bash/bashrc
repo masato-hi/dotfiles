@@ -185,8 +185,11 @@ HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
 # pre execute show prompt
 export PROMPT_COMMAND=prompt_command
 
-# Add RVM to PATH for scripting
-PATH=$PATH:$HOME/.rvm/bin
+# add rbenv path
+if [ -d "$HOME/.rbenv/bin" ]; then
+    export PATH="$HOME/.rbenv/bin:$PATH"
+    eval "$(rbenv init -)"
+fi
 
 # add pythonbrew path
 [[ -s $HOME/.pythonbrew/etc/bashrc ]] && source $HOME/.pythonbrew/etc/bashrc
