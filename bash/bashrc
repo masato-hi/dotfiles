@@ -10,6 +10,7 @@ PATH="$HOME"/bin:/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/
 
 # add homebrew path
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
+[[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
