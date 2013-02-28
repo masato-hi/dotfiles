@@ -192,8 +192,11 @@ if [ -d "$HOME/.rbenv/bin" ]; then
     eval "$(rbenv init -)"
 fi
 
-# add pythonbrew path
-[[ -s $HOME/.pythonbrew/etc/bashrc ]] && source $HOME/.pythonbrew/etc/bashrc
+# add pyenv path
+if [ -d "$HOME/.pyenv/bin" ];then
+    export PATH="$HOME/.pyenv/bin:$PATH"
+    eval "$(pyenv init -)"
+fi
 
 # add android tools path
 if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
