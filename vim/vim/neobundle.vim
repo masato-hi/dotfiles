@@ -19,6 +19,10 @@ NeoBundle 'tpope/vim-rails'
 NeoBundle 'scrooloose/nerdtree'
 NeoBundle 'motemen/git-vim'
 NeoBundle 'yuratomo/w3m.vim'
+NeoBundle 'hail2u/vim-css3-syntax'
+NeoBundle 'taichouchou2/html5.vim'
+NeoBundle 'taichouchou2/vim-javascript'
+NeoBundle 'kchmck/vim-coffee-script'
 
 " Installation check.
 if neobundle#exists_not_installed_bundles()
