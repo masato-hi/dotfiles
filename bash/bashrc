@@ -198,6 +198,13 @@ if [ -d "$HOME/.pyenv/bin" ];then
     eval "$(pyenv init -)"
 fi
 
+# add phpenv path
+if [ -d "$HOME/.phpenv/bin" ]; then
+    export PATH="$HOME/.phpenv/bin:$PATH"
+    eval "$(phpenv init -)"
+fi
+
+
 # add android tools path
 if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
     PATH=$PATH:"$HOME/Applications/android-sdk/platform-tools"
