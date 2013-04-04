@@ -1,0 +1,13 @@
+[user]
+	name = mapoyon
+	email = mapoyon@gmail.com
+
+[color]
+	ui = auto
+
+[push]
+	default = current
+
+[merge]
+	ff = false
+
