@@ -1,6 +1,6 @@
 [user]
-	name = mapoyon
-	email = mapoyon@gmail.com
+	name = masato
+	email = masato.hirahata@gmail.com
 
 [color]
 	ui = auto
@@ -9,5 +9,5 @@
 	default = current
 
 [merge]
-	ff = false
+	ff = true
 

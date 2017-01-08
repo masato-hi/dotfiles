@@ -11,6 +11,7 @@ PATH="$HOME"/bin:/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/
 # add homebrew path
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
 [[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
+if [ $(which gsed | wc -l) -gt 0 ];then alias sed='gsed'; fi
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
@@ -99,9 +100,9 @@ function bash_color()
     # Red 0;31 Light Red 1;31 Purple 0;35 Light Purple 1;35 Brown 0;33 Yellow 1;33 Light Gray 0;37 White 1;37
     PS1="${debian_chroot:+($debian_chroot)}\[\033[0;32m\]\u\[\033[1;37m\]@\[\033[1;34m\]\h\[\033[0;36m\][\t]\[\033[1;34m\]:\w"
     if [ "$GIT_PS1_SHOWDIRTYSTATE" = true ]; then
-        PS1=$PS1"\[\033[0;31m\]$(__git_ps1 " (%s)")\[\033[1;35m\]\$\[\033[00m\] "
+        PS1=$PS1"\[\033[0;31m\]$(__git_ps1 " (%s)")\[\033[1;35m\]#\[\033[00m\] "
     else
-        PS1=$PS1"\[\033[1;35m\]\$\[\033[00m\] "
+        PS1=$PS1"\[\033[1;35m\]#\[\033[00m\] "
     fi
 }
 
@@ -186,12 +187,6 @@ HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
 # pre execute show prompt
 export PROMPT_COMMAND=prompt_command
 
-# add rbenv path
-if [ -d "$HOME/.rbenv/bin" ]; then
-    export PATH="$HOME/.rbenv/bin:$PATH"
-    eval "$(rbenv init -)"
-fi
-
 # add pyenv path
 if [ -d "$HOME/.pyenv/bin" ];then
     export PATH="$HOME/.pyenv/bin:$PATH"
@@ -207,6 +202,52 @@ fi
 if [ -d "$HOME/.phpenv/bin" ]; then
     export PATH="$HOME/.phpenv/bin:$PATH"
     eval "$(phpenv init -)"
+fi
+
+# add phpbrew path
+if [ -d "$HOME/.phpbrew/bin" ]; then
+    export PATH="$HOME/.phpbrew/bin:$PATH"
+    eval "phpbrew init" > /dev/null
+fi
+
+# add composer path
+if [ -d "$HOME/.composer/vendor/bin" ]; then
+    export PATH="$HOME/.composer/vendor/bin:$PATH"
+fi
+
+if [ -d "$HOME/.crenv/bin" ];then
+    export PATH="$HOME/.crenv/bin:$PATH"
+    eval "$(crenv init -)"
+fi
+
+# add rbenv path
+if [ -d "$HOME/.rbenv/bin" ]; then
+    export PATH="$HOME/.rbenv/bin:$PATH"
+    eval "$(rbenv init -)"
+fi
+
+# add kiex path
+if [ -s "$HOME/.kiex/scripts/kiex" ]; then
+    source "$HOME/.kiex/scripts/kiex"
+fi
+
+# add svm path
+if [ -d "$HOME/.svm" ]; then
+    export SCALA_HOME="$HOME/.svm/current/rt"
+    export PATH="$HOME/.svm/bin":$SCALA_HOME/bin:$PATH
+fi
+
+# add pvm path
+if [ -d "$HOME/.pvm" ]; then
+    export PVM_DIR="$HOME/.pvm"
+    . $PVM_DIR/pvm.sh
+    [[ -r $PVM_DIR/bash_completion ]] && . $PVM_DIR/bash_completion
+fi
+
+# add go path
+if [ -d "$HOME/.go" ]; then
+    export GOPATH="$HOME/.go"
+    export PATH="$HOME/.go/bin:$PATH"
 fi
 
 # add android tools path
