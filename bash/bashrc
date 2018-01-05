@@ -13,6 +13,12 @@ PATH="$HOME"/bin:/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/
 [[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
 if [ $(which gsed | wc -l) -gt 0 ];then alias sed='gsed'; fi
 
+nyarn() {
+echo "(=^・・^=)";if [ -e "$(pwd)/yarn.lock" ];then $(which yarn) $@; else $(which npm) $@; fi
+}
+alias npm=nyarn
+alias yarn=nyarn
+
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
 HISTCONTROL=$HISTCONTROL${HISTCONTROL+:}ignoredups
@@ -71,7 +77,7 @@ if [ -f /opt/local/etc/profile.d/bash_completion.sh ]; then
 fi
 
 # inclide bash_completion
-if [ "`which brew`" != "" ]; then
+if [ -n "$(which brew)" ]; then
     if [ -f "`brew --prefix`/etc/bash_completion" ]; then
         source `brew --prefix`/etc/bash_completion
     fi
@@ -104,9 +110,14 @@ function bash_color()
     else
         PS1=$PS1"\[\033[1;35m\]#\[\033[00m\] "
     fi
+
+    # python virtualenv
+    if [ -n "$VIRTUAL_ENV" ];then
+        PS1="($(basename "$VIRTUAL_ENV")) "$PS1
+    fi
 }
 
-# chekc color prompt
+# check color prompt
 if [ "$color_prompt" = yes ]; then
     bash_color
     #PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
@@ -171,7 +182,7 @@ function reload()
 }
 
 # if directory change to git repository be show branches.
-function prompt_command()
+function _prompt_command()
 {
     bash_color
 }
@@ -181,16 +192,19 @@ export EDITOR=`which vim`
 
 # history
 HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S  ";
-HISTSIZE=10000
+HISTSIZE=2000
 HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
 
 # pre execute show prompt
-export PROMPT_COMMAND=prompt_command
+export PROMPT_COMMAND=_prompt_command
 
 # add pyenv path
 if [ -d "$HOME/.pyenv/bin" ];then
     export PATH="$HOME/.pyenv/bin:$PATH"
     eval "$(pyenv init -)"
+    if [ -d "$(pyenv root)/plugins/pyenv-virtualenv" ];then
+        eval "$(pyenv virtualenv-init -)"
+    fi
 fi
 
 # add php-build path
@@ -255,13 +269,16 @@ if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
     PATH=$PATH:"$HOME/Applications/android-sdk/platform-tools"
 fi
 
-# add git-tasukete's path
-# https://github.com/rosylilly/git-tasukete
-if [ -d "$HOME/.git-tasukete" ]; then
-    PATH=$PATH:"$HOME/.git-tasukete"
-    alias git-tasukete='git 助けて'
-    alias tasukete='git 助けて'
+# add mono path
+if [ -d "/Library/Frameworks/Mono.framework/Versions/Current" ]; then
+    export MONO_HOME="/Library/Frameworks/Mono.framework/Versions/Current/"
+    export PATH="$MONO_HOME/bin:$PATH"
+    export LD_LIBRARY_PATH="$MONO_HOME/lib:$LD_LIBRARY_PATH"
+    export MONO_IOMAP=all
 fi
+
+# add npm path
+export PATH="./node_modules/.bin:$PATH"
 
 # add git aliases
 alias git-diff="git diff --word-diff-regex='\\w+|[^[:space:]]'"

@@ -20,7 +20,7 @@ NeoBundle 'scrooloose/nerdtree'
 NeoBundle 'motemen/git-vim'
 NeoBundle 'yuratomo/w3m.vim'
 NeoBundle 'hail2u/vim-css3-syntax'
-NeoBundle 'taichouchou2/html5.vim'
+NeoBundle 'othree/html5.vim'
 NeoBundle 'taichouchou2/vim-javascript'
 NeoBundle 'kchmck/vim-coffee-script'
 
