@@ -4,8 +4,9 @@ set nocompatible
 
 if has('vim_starting')
   set runtimepath+=~/.vim/bundle/neobundle.vim/
-  call neobundle#rc(expand('~/.vim/bundle/'))
 endif
+
+call neobundle#begin(expand('~/.vim/bundle/'))
 
 NeoBundle 'vim-ruby/vim-ruby'
 NeoBundle 'Shougo/unite.vim'
@@ -21,8 +22,11 @@ NeoBundle 'motemen/git-vim'
 NeoBundle 'yuratomo/w3m.vim'
 NeoBundle 'hail2u/vim-css3-syntax'
 NeoBundle 'othree/html5.vim'
-NeoBundle 'taichouchou2/vim-javascript'
+" NeoBundle 'taichouchou2/vim-javascript'
 NeoBundle 'kchmck/vim-coffee-script'
+
+
+call neobundle#end()
 
 " Installation check.
 if neobundle#exists_not_installed_bundles()
