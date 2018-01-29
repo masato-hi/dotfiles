@@ -6,7 +6,7 @@
 [ -z "$PS1" ] && return
 
 # initialize pathes
-PATH="$HOME"/bin:/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+PATH="$HOME/.local/bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
 # add homebrew path
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
@@ -198,6 +198,9 @@ HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
 # pre execute show prompt
 export PROMPT_COMMAND=_prompt_command
 
+# ignore completion file extensions
+FIGNORE=".exe:.bat"
+
 # add pyenv path
 if [ -d "$HOME/.pyenv/bin" ];then
     export PATH="$HOME/.pyenv/bin:$PATH"
@@ -220,8 +223,8 @@ fi
 
 # add phpbrew path
 if [ -d "$HOME/.phpbrew/bin" ]; then
-    export PATH="$HOME/.phpbrew/bin:$PATH"
-    eval "phpbrew init" > /dev/null
+    export PHPBREW_SET_PROMPT=1
+    source "$HOME/.phpbrew/bashrc"
 fi
 
 # add composer path
@@ -240,11 +243,6 @@ if [ -d "$HOME/.rbenv/bin" ]; then
     eval "$(rbenv init -)"
 fi
 
-# add kiex path
-if [ -s "$HOME/.kiex/scripts/kiex" ]; then
-    source "$HOME/.kiex/scripts/kiex"
-fi
-
 # add svm path
 if [ -d "$HOME/.svm" ]; then
     export SCALA_HOME="$HOME/.svm/current/rt"
@@ -258,10 +256,23 @@ if [ -d "$HOME/.pvm" ]; then
     [[ -r $PVM_DIR/bash_completion ]] && . $PVM_DIR/bash_completion
 fi
 
+# add goenv path
+if [ -d "$HOME/.goenv" ]; then
+    export GOENV_ROOT="$HOME/.goenv"
+    PATH="$GOENV_ROOT/bin:$PATH"
+    eval "$(goenv init -)"
+fi
+
 # add go path
 if [ -d "$HOME/.go" ]; then
     export GOPATH="$HOME/.go"
     export PATH="$HOME/.go/bin:$PATH"
+fi
+
+# add nodenv path
+if [ -d "$HOME/.nodenv/bin" ]; then
+    export PATH="$HOME/.nodenv/bin:$PATH"
+    eval "$(nodenv init -)"
 fi
 
 # add android tools path
@@ -277,6 +288,16 @@ if [ -d "/Library/Frameworks/Mono.framework/Versions/Current" ]; then
     export MONO_IOMAP=all
 fi
 
+# add groovy tools path
+if [ -d "$HOME/.sdkman" ]; then
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+fi
+
+# add rust path
+if [ -d "$HOME/.cargo" ]; then
+    export PATH="$HOME/.cargo/bin:$PATH"
+fi
+
 # add npm path
 export PATH="./node_modules/.bin:$PATH"
 
@@ -284,3 +305,7 @@ export PATH="./node_modules/.bin:$PATH"
 alias git-diff="git diff --word-diff-regex='\\w+|[^[:space:]]'"
 alias git-graph="git log --graph --date=iso --all --pretty=format:'%h %Cgreen%ad %Cblue%cn %Creset%s %Cred%d'"
 
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="/home/masato/.sdkman"
+[[ -s "/home/masato/.sdkman/bin/sdkman-init.sh" ]] && source "/home/masato/.sdkman/bin/sdkman-init.sh"
