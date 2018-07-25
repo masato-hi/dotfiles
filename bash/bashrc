@@ -85,7 +85,7 @@ fi
 
 # using bash_completion
 __BASH_COMPLETION=false
-if [ -n "$BASH_COMPLETION_DIR" -o -n "$BASH_COMPLETION_COMPAT_DIR" ]; then
+if [ -n "$BASH_COMPLETION_DIR" -o -n "$BASH_COMPLETION_COMPAT_DIR" -o -n "$BASH_COMPLETION_VERSINFO" ]; then
     __BASH_COMPLETION=true
 fi
 
@@ -225,6 +225,7 @@ fi
 if [ -d "$HOME/.phpbrew/bin" ]; then
     export PHPBREW_SET_PROMPT=1
     source "$HOME/.phpbrew/bashrc"
+    export PATH="$PHPBREW_BIN:$PATH"
 fi
 
 # add composer path
