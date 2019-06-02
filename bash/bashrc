@@ -6,7 +6,17 @@
 [ -z "$PS1" ] && return
 
 # initialize pathes
-PATH="$HOME/.local/bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+export PATH=./bin:"$HOME/.local/bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+
+# set LC_ALL
+export LC_ALL=en_US.UTF-8
+
+# export UID, GID. for docker.
+export UID
+export GID=$(id -g $UID)
+
+# fix java ssl connection error.
+export JAVA_OPTS="-Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS"
 
 # add homebrew path
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
@@ -14,10 +24,10 @@ PATH="$HOME/.local/bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bi
 if [ $(which gsed | wc -l) -gt 0 ];then alias sed='gsed'; fi
 
 nyarn() {
-echo "(=^・・^=)";if [ -e "$(pwd)/yarn.lock" ];then $(which yarn) $@; else $(which npm) $@; fi
+  echo "(=^・・^=)";if [ -e "$(pwd)/yarn.lock" ];then $(which yarn) $@; else $(which npm) $@; fi
 }
-alias npm=nyarn
-alias yarn=nyarn
+# alias npm=nyarn
+# alias yarn=nyarn
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
@@ -224,6 +234,7 @@ fi
 # add phpbrew path
 if [ -d "$HOME/.phpbrew/bin" ]; then
     export PHPBREW_SET_PROMPT=1
+    export PHPBREW_RC_ENABLE=1
     source "$HOME/.phpbrew/bashrc"
     export PATH="$PHPBREW_BIN:$PATH"
 fi
@@ -231,6 +242,10 @@ fi
 # add composer path
 if [ -d "$HOME/.composer/vendor/bin" ]; then
     export PATH="$HOME/.composer/vendor/bin:$PATH"
+fi
+
+if [ -d "$HOME/.config/composer/vendor/bin" ]; then
+    export PATH="$HOME/.config/composer/vendor/bin:$PATH"
 fi
 
 if [ -d "$HOME/.crenv/bin" ];then
@@ -278,7 +293,19 @@ fi
 
 # add android tools path
 if [ -d "$HOME/Applications/android-sdk/platform-tools" ]; then
-    PATH=$PATH:"$HOME/Applications/android-sdk/platform-tools"
+    export PATH="$HOME/Applications/android-sdk/platform-tools:$PATH"
+fi
+if [ -d "$HOME/Android/Sdk" ]; then
+    export ANDROID_HOME="$HOME/Android/Sdk"
+    export ANDROID_SDK_PATH=$ANDROID_HOME
+    export ANDROID_NDK_PATH="$ANDROID_SDK_PATH/ndk-bundle"
+    export PATH="$ANDROID_HOME/tools:$PATH"
+    export PATH="$ANDROID_HOME/platform-tools:$PATH"
+fi
+
+# add flutter tools path
+if [ -d "$HOME/Applications/flutter" ]; then
+    export PATH="$HOME/Applications/flutter/bin:$PATH"
 fi
 
 # add mono path
@@ -306,7 +333,20 @@ export PATH="./node_modules/.bin:$PATH"
 alias git-diff="git diff --word-diff-regex='\\w+|[^[:space:]]'"
 alias git-graph="git log --graph --date=iso --all --pretty=format:'%h %Cgreen%ad %Cblue%cn %Creset%s %Cred%d'"
 
+# add cordova aliases
+if [ -n "$(which cordova)" ]; then
+    alias cordova='PATH=~/Applications/AndroidStudio/jre/bin:$PATH JAVA_HOME=~/Applications/AndroidStudio/jre cordova'
+fi
+
+# crystal-lang
+export SHARDS_CACHE_PATH=.shards
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="/home/masato/.sdkman"
 [[ -s "/home/masato/.sdkman/bin/sdkman-init.sh" ]] && source "/home/masato/.sdkman/bin/sdkman-init.sh"
+
+# Sophos Anti-Virus
+if [ -d "/opt/sophos-av" ]; then
+  export PATH=/opt/sophos-av/bin:$PATH
+fi
+
