@@ -11,3 +11,8 @@
 [merge]
 	ff = true
 
+[url "https://2f4cad0205ce6336386b8a86ecb0beb156389c77:x-oauth-basic@github.com/"]
+	insteadOf = https://github.com/
+[core]
+	excludesfile = ~/.gitignore
+

@@ -15,6 +15,31 @@ export LC_ALL=en_US.UTF-8
 export UID
 export GID=$(id -g $UID)
 
+TMUX_SESSION_NAME=default
+
+if [[ "$SESSION_MODE" = "tmux" && -z "$TMUX" && -z "$STY" ]] && type tmux >/dev/null 2>&1; then
+  option=""
+  if tmux has-session -t ${TMUX_SESSION_NAME}; then
+    option="attach -d -t ${TMUX_SESSION_NAME}"
+  else
+    option="new -s ${TMUX_SESSION_NAME}"
+  fi
+  tmux $option && exit
+fi
+
+SCREEN_SESSION_NAME=default
+
+if [[ "$SESSION_MODE" = "screen" && -z "$TMUX" && -z "$STY" ]] && type screen >/dev/null 2>&1; then
+  option=""
+  screen -q -ls ${SCREEN_SESSION_NAME}
+  if [[ $? -eq 11 ]]; then
+    option="-d -r ${SCREEN_SESSION_NAME}"
+  else
+    option="-S ${SCREEN_SESSION_NAME}"
+  fi
+  screen $option && exit
+fi
+
 # fix java ssl connection error.
 export JAVA_OPTS="-Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=JKS"
 
@@ -22,12 +47,6 @@ export JAVA_OPTS="-Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.tr
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
 [[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
 if [ $(which gsed | wc -l) -gt 0 ];then alias sed='gsed'; fi
-
-nyarn() {
-  echo "(=^・・^=)";if [ -e "$(pwd)/yarn.lock" ];then $(which yarn) $@; else $(which npm) $@; fi
-}
-# alias npm=nyarn
-# alias yarn=nyarn
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
@@ -171,11 +190,6 @@ if [ "`which mosh`" != "" ]; then
     alias mosh='LC_ALL=en_US.UTF-8 mosh'
 fi
 
-# byobu
-if [ "`which byobu-screen`" != "" ]; then
-    alias byobu='byobu-screen'
-fi
-
 # Alias definitions.
 # You may want to put all your additions into a separate file like
 # ~/.bash_aliases, instead of adding them here directly.
@@ -211,6 +225,14 @@ export PROMPT_COMMAND=_prompt_command
 # ignore completion file extensions
 FIGNORE=".exe:.bat"
 
+# setup direnv
+if [ -n "$(which direnv)" ]; then
+  eval "$(direnv hook bash)"
+  if [ -e "$PWD/.envrc" ]; then
+    direnv allow
+  fi
+fi
+
 # add pyenv path
 if [ -d "$HOME/.pyenv/bin" ];then
     export PATH="$HOME/.pyenv/bin:$PATH"
@@ -235,7 +257,7 @@ fi
 if [ -d "$HOME/.phpbrew/bin" ]; then
     export PHPBREW_SET_PROMPT=1
     export PHPBREW_RC_ENABLE=1
-    source "$HOME/.phpbrew/bashrc"
+    source "$HOME/.phpbrew/shell/bashrc"
     export PATH="$PHPBREW_BIN:$PATH"
 fi
 
