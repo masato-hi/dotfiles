@@ -308,7 +308,7 @@ fi
 
 # add go path
 if [ -d "$HOME/.go" ]; then
-    export GOROOT="$HOME/.go"
+    export GOPATH="$HOME/.go"
     export PATH="$HOME/.go/bin:$PATH"
 fi
 
