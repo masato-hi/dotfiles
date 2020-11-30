@@ -2,7 +2,7 @@
 Installation
 ============
   ```
-  git clone git://github.com/mapoyon/dotfiles ~/.dotfiles
+  git clone git://github.com/masato-hi/dotfiles ~/.dotfiles
 
   sh ~/.dotfiles/install.sh
 
