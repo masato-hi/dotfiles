@@ -55,16 +55,16 @@ set tabstop=2
 set softtabstop=2
 
 " neocomplcacheの設定をinclude
-source ~/.vim/neocomplcache.vim
+" source ~/.vim/neocomplcache.vim
 
 " neobundleの設定をinclude
-source ~/.vim/neobundle.vim
+" source ~/.vim/neobundle.vim
 
 " indent_guidesの設定をinclude
-source ~/.vim/indent_guides.vim
+" source ~/.vim/indent_guides.vim
 
 " pydictionの設定をinclude
-source ~/.vim/pydiction.vim
+" source ~/.vim/pydiction.vim
 
 " 左右のカーソル移動で行間移動可能にする。
 set whichwrap=b,s,<,>,[,]
