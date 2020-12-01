@@ -6,7 +6,7 @@
 [ -z "$PS1" ] && return
 
 # initialize pathes
-export PATH=./bin:"$HOME/.local/bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+export PATH=./bin:"$HOME/.local/bin":"$HOME/.bin":"$HOME/bin":/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
 # set LC_ALL
 export LC_ALL=en_US.UTF-8
@@ -46,7 +46,7 @@ export JAVA_OPTS="-Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.tr
 # add homebrew path
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
 [[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
-if [ $(which gsed | wc -l) -gt 0 ];then alias sed='gsed'; fi
+if [ -n "$(which gsed)" ];then alias sed='gsed'; fi
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
@@ -165,7 +165,7 @@ xterm*|rxvt*)
 esac
 
 # enable color support of ls and also add handy aliases
-if [ ! "`uname`" == "Linux" ]; then
+if [ ! "$(uname)" == "Linux" ]; then
     alias ls='ls -G'
 fi
 
@@ -185,8 +185,13 @@ alias df='df -h'
 alias du='du -h'
 alias sudo='sudo -H'
 
+# open alias
+if [ -n "$(which xdg-open)" ]; then
+    alias open='xdg-open'
+fi
+
 # measure mosh locales error
-if [ "`which mosh`" != "" ]; then
+if [ -n "$(which mosh)" ]; then
     alias mosh='LC_ALL=en_US.UTF-8 mosh'
 fi
 
@@ -212,7 +217,7 @@ function _prompt_command()
 }
 
 # editor
-export EDITOR=`which vim`
+export EDITOR="$(which vim)"
 
 # history
 HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S  ";
@@ -307,6 +312,11 @@ if [ -d "$HOME/.go" ]; then
     export PATH="$HOME/.go/bin:$PATH"
 fi
 
+if [ -d "/usr/local/go" ]; then
+    export GOROOT="/usr/local/go"
+    export PATH="/usr/local/go/bin:$PATH"
+fi
+
 # add nodenv path
 if [ -d "$HOME/.nodenv/bin" ]; then
     export PATH="$HOME/.nodenv/bin:$PATH"
@@ -339,7 +349,8 @@ if [ -d "/Library/Frameworks/Mono.framework/Versions/Current" ]; then
 fi
 
 # add groovy tools path
-if [ -d "$HOME/.sdkman" ]; then
+if [ -s "$HOME/.sdkman/sdkman-init.sh" ]; then
+    export SDKMAN_DIR="$HOME/.sdkman"
     source "$HOME/.sdkman/bin/sdkman-init.sh"
 fi
 
@@ -362,13 +373,4 @@ fi
 
 # crystal-lang
 export SHARDS_CACHE_PATH=.shards
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="/home/masato/.sdkman"
-[[ -s "/home/masato/.sdkman/bin/sdkman-init.sh" ]] && source "/home/masato/.sdkman/bin/sdkman-init.sh"
-
-# Sophos Anti-Virus
-if [ -d "/opt/sophos-av" ]; then
-  export PATH=/opt/sophos-av/bin:$PATH
-fi
 
