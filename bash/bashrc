@@ -47,6 +47,8 @@ export JAVA_OPTS="-Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.tr
 [[ -d "$HOME/.homebrew/bin" ]] && PATH="$HOME/.homebrew/bin":$PATH
 [[ -d "$HOME/.homebrew/sbin" ]] && PATH="$HOME/.homebrew/sbin":$PATH
 if [ -n "$(which gsed)" ];then alias sed='gsed'; fi
+if [ -n "$(which gawk)" ];then alias awk='gawk'; fi
+if [ -n "$(which gfind)" ];then alias find='gfind'; fi
 
 # don't put duplicate lines in the history. See bash(1) for more options
 # don't overwrite GNU Midnight Commander's setting of `ignorespace'.
