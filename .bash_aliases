@@ -1,4 +1,5 @@
-
+alias ll='ls -l'
+alias la='ls -A'
 alias df='df -h'
 alias du='du -h'
 alias sudo='sudo -H'
