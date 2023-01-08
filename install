@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+
+require 'shell.rb'
+require 'fileutils.rb'
+
+sh = Shell.cd(__dir__)
+Shell.def_system_command("ln")
+
+sh.transact do
+  %w(
+    .bin .bash .bash_profile .bashrc .profile .bash_aliases
+    .gemrc .gitconfig .gitignore_global .inputrc
+    .dircolors .screenrc .vimrc .vim
+  ).each do |f|
+    src = "#{__dir__}/#{f}"
+    dst = "#{ENV['HOME']}/#{f}"
+
+    FileUtils.rm_rf(dst) if exists?(dst)
+    
+    ln "-s", src, dst
+  end
+end

@@ -1,0 +1,15 @@
+[user]
+	name = masato
+	email = masato.hirahata@gmail.com
+
+[color]
+	ui = auto
+
+[push]
+	default = current
+
+[merge]
+	ff = true
+
+[core]
+	excludesfile = ~/.gitignore_global

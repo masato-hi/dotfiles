@@ -1,0 +1,17 @@
+shell -${SHELL}
+startup_message off
+autodetach on 
+defutf8 on
+defencoding utf8
+encoding utf8 utf8
+escape ^Tt
+bind w remove
+altscreen on
+term screen-256color
+termcapinfo xterm* ti@:te@
+defscrollback 10000
+scrollback 10000
+defnonblock 5
+shelltitle "$ |bash"
+caption splitonly '%3n %t'
+hardstatus alwayslastline '%{.bW}%-w%{.yk}%n %t%{-}%+w %=%{..G} %H %{..Y} %Y %m/%d %C%a '
