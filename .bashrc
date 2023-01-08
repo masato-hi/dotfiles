@@ -8,6 +8,7 @@ shopt -s checkwinsize
 [[ -f "$HOME/.bash/rc/ls.bash" ]] && source "$HOME/.bash/rc/ls.bash"
 [[ -f "$HOME/.bash/rc/path.bash" ]] && source "$HOME/.bash/rc/path.bash"
 [[ -f "$HOME/.bash/rc/direnv.bash" ]] && source "$HOME/.bash/rc/direnv.bash"
+[[ -f "$HOME/.bash/rc/go.bash" ]] && source "$HOME/.bash/rc/go.bash"
 [[ -f "$HOME/.bash/rc/pyenv.bash" ]] && source "$HOME/.bash/rc/pyenv.bash"
 [[ -f "$HOME/.bash/rc/rbenv.bash" ]] && source "$HOME/.bash/rc/rbenv.bash"
 [[ -f "$HOME/.bash/rc/nodenv.bash" ]] && source "$HOME/.bash/rc/nodenv.bash"
