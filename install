@@ -15,7 +15,9 @@ sh.transact do
     src = "#{__dir__}/#{f}"
     dst = "#{ENV['HOME']}/#{f}"
 
-    FileUtils.rm_rf(dst) if exists?(dst)
+    if exist?(dst) || File.symlink?(dst)
+      FileUtils.rm_rf(dst)
+    end
     
     ln "-s", src, dst
   end

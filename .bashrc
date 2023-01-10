@@ -13,3 +13,5 @@ shopt -s checkwinsize
 [[ -f "$HOME/.bash/rc/rbenv.bash" ]] && source "$HOME/.bash/rc/rbenv.bash"
 [[ -f "$HOME/.bash/rc/nodenv.bash" ]] && source "$HOME/.bash/rc/nodenv.bash"
 [[ -f "$HOME/.bash/rc/cargo.bash" ]] && source "$HOME/.bash/rc/cargo.bash"
+[[ -f "$HOME/.bashrc.local" ]] && source "$HOME/.bashrc.local"
+
