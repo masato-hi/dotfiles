@@ -7,7 +7,7 @@ FILES=$(cat <<EOS
 EOS
 )
 
-for file in $(echo $FILES); do
+for file in $(printf '%s' "$FILES"); do
   SRC="$(pwd)/$file"
   DST="$HOME/$file"
 

@@ -1,3 +1,5 @@
+#!/bin/bash
+
 alias ll='ls -l'
 alias la='ls -A'
 alias df='df -h'
@@ -13,7 +15,11 @@ alias sudo='sudo -H'
 [[ -n "$(which xdg-open)" ]] && alias open='xdg-open'
 
 if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    if [ -r ~/.dircolors ]; then
+      eval "$(dircolors -b ~/.dircolors)"
+    else
+      eval "$(dircolors -b)"
+    fi
     alias ls='ls --color=auto'
     alias grep='grep --color=auto'
     alias fgrep='fgrep --color=auto'

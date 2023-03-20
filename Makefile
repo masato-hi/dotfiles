@@ -1,4 +1,5 @@
-SCRIPTS = $(shell find . -type f -name '*.bash' -not -path './.bash/completion/*')
+SUBSCRIPTS = $(shell find . -type f -name '*.bash' -not -path './.bash/completion/*')
+SCRIPTS = .bash_aliases .bash_profile .bashrc .profile install
 
 .PHONY: install
 install: setup
@@ -21,4 +22,4 @@ mod:
 
 .PHONY: lint
 lint:
-	shellcheck -x $(SCRIPTS)
+	shellcheck -x $(SCRIPTS) $(SUBSCRIPTS)
