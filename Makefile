@@ -1,3 +1,5 @@
+SCRIPTS = $(shell find . -type f -name '*.bash' -not -path './.bash/completion/*')
+
 .PHONY: install
 install: setup
 	@./install
@@ -16,3 +18,7 @@ mod:
 	@curl -s -o .bash/completion/vagrant.bash https://raw.githubusercontent.com/hashicorp/vagrant/main/contrib/bash/completion.sh
 	@curl -s -o .bash/prompt/git.sh https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
 	@curl -s -o .vim/colors/desert.vim https://raw.githubusercontent.com/fugalh/desert.vim/master/colors/desert.vim
+
+.PHONY: lint
+lint:
+	shellcheck -x $(SCRIPTS)

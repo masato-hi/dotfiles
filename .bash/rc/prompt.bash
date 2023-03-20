@@ -36,15 +36,15 @@ case "$TERM" in
          ;;
 esac
 
-__BASH_PROMPT_PREFIX=$(echo "
-${__set_screen_title}
-\[\e]0;\u@\h: \w\a\]
-${debian_chroot:+($debian_chroot)}
-$__BASH_PROMPT_FG_LGREEN\u$__BASH_PROMPT_FG_LWHITE@$__BASH_PROMPT_FG_LMAGENTA\h
-$__BASH_PROMPT_FG_CYAN[\t]
-$__BASH_PROMPT_FG_GREEN:$__BASH_PROMPT_UNDERLINED\w$__BASH_PROMPT_RESET
-$__BASH_PROMPT_SPACE
-" | tr -d "\n")
+__BASH_PROMPT_PREFIX=$(printf "%s%s%s%s%s%s%s" \
+"${__set_screen_title}" \
+"\[\e]0;\u@\h: \w\a\]" \
+"${debian_chroot:+($debian_chroot)}" \
+"$__BASH_PROMPT_FG_LGREEN\u$__BASH_PROMPT_FG_LWHITE@$__BASH_PROMPT_FG_LMAGENTA\h" \
+"${__BASH_PROMPT_FG_CYAN}[\t]" \
+"$__BASH_PROMPT_FG_GREEN:$__BASH_PROMPT_UNDERLINED\w$__BASH_PROMPT_RESET" \
+"$__BASH_PROMPT_SPACE" \
+)
 
 
 __BASH_PROMPT_INTERFIX=''
@@ -57,7 +57,7 @@ fi
 
 # python virtualenv
 function __virtualenv_ps1() {
-    [[ -n "$VIRTUAL_ENV" ]] && echo "(+ $(basename $VIRTUAL_ENV))"
+    [[ -n "$VIRTUAL_ENV" ]] && echo "(+ $(basename "$VIRTUAL_ENV"))"
 }
 
 __BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_GREEN\$(__virtualenv_ps1)$__BASH_PROMPT_RESET"
