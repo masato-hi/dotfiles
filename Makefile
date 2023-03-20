@@ -1,5 +1,5 @@
 SUBSCRIPTS = $(shell find . -type f -name '*.bash' -not -path './.bash/completion/*')
-SCRIPTS = .bash_aliases .bash_profile .bashrc .profile install
+SCRIPTS := .bash_aliases .bash_profile .bashrc .profile install
 
 .PHONY: install
 install: setup
