@@ -1,6 +1,10 @@
 .PHONY: install
-install:
+install: setup
 	@./install
+
+.PHONY: setup
+setup:
+	@if [ ! -d "$(HOME)/.asdf" ]; then git clone https://github.com/asdf-vm/asdf.git $(HOME)/.asdf; fi
 
 .PHONY: mod
 mod:

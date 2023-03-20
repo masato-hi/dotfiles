@@ -15,3 +15,4 @@ fi
 [[ -f "$HOME/.bash/completion/ansible.bash" ]] && source "$HOME/.bash/completion/ansible.bash"
 [[ -f "$HOME/.bash/completion/ansible-playbook.bash" ]] && source "$HOME/.bash/completion/ansible-playbook.bash"
 [[ -f "$HOME/.bash/completion/ansible-vault.bash" ]] && source "$HOME/.bash/completion/ansible-vault.bash"
+[[ -f "$HOME/.bash/completion/asdf.bash" ]] && source "$HOME/.bash/completion/asdf.bash"

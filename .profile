@@ -1,2 +1,4 @@
-export LC_ALL=en_US.UTF-8
-export PATH=/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+[[ -f "$HOME/.bash/profile/homebrew.bash" ]] && source "$HOME/.bash/profile/homebrew.bash"
+[[ -f "$HOME/.bash/profile/asdf.bash" ]] && source "$HOME/.bash/profile/asdf.bash"
+[[ -f "$HOME/.bash/profile/cargo.bash" ]] && source "$HOME/.bash/profile/cargo.bash"
+[[ -f "$HOME/.bash/profile/go.bash" ]] && source "$HOME/.bash/profile/go.bash"

@@ -1,24 +1,17 @@
-#!/usr/bin/env ruby
+#!/bin/bash
 
-require 'shell.rb'
-require 'fileutils.rb'
+FILES=$(cat <<EOS
+  .bin .bash .bash_profile .bashrc .profile .bash_aliases
+  .gemrc .gitconfig .gitignore_global .inputrc
+  .dircolors .screenrc .vimrc .vim
+EOS
+)
 
-sh = Shell.cd(__dir__)
-Shell.def_system_command("ln")
+for file in $(echo $FILES); do
+  SRC="$(pwd)/$file"
+  DST="$HOME/$file"
 
-sh.transact do
-  %w(
-    .bin .bash .bash_profile .bashrc .profile .bash_aliases
-    .gemrc .gitconfig .gitignore_global .inputrc
-    .dircolors .screenrc .vimrc .vim
-  ).each do |f|
-    src = "#{__dir__}/#{f}"
-    dst = "#{ENV['HOME']}/#{f}"
+  [[ -e "$DST" || -L "$DST" ]] && rm -rf "$DST"
 
-    if exist?(dst) || File.symlink?(dst)
-      FileUtils.rm_rf(dst)
-    end
-    
-    ln "-s", src, dst
-  end
-end
+  ln -s "$SRC" "$DST"
+done

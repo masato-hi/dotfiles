@@ -1,4 +1,6 @@
 
+[[ -z "$PS1" ]] && return
+
 __BASH_PROMPT_FG_BLACK="\[$(tput setaf 0)\]"
 __BASH_PROMPT_FG_RED="\[$(tput setaf 1)\]"
 __BASH_PROMPT_FG_GREEN="\[$(tput setaf 2)\]"
@@ -47,13 +49,18 @@ $__BASH_PROMPT_SPACE
 
 __BASH_PROMPT_INTERFIX=''
 
-[[ -n "$VIRTUAL_ENV" ]] && __BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_GREEN($(basename $VIRUTUAL_ENV))$__BASH_PROMPT_RESET"
-
 if [ -f "$HOME/.bash/prompt/git.sh" ]; then
     source "$HOME/.bash/prompt/git.sh"
     GIT_PS1_SHOWDIRTYSTATE=true
     __BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_RED\$(__git_ps1 \"(%s)\")$__BASH_PROMPT_RESET"
 fi
+
+# python virtualenv
+function __virtualenv_ps1() {
+    [[ -n "$VIRTUAL_ENV" ]] && echo "(+ $(basename $VIRTUAL_ENV))"
+}
+
+__BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_GREEN\$(__virtualenv_ps1)$__BASH_PROMPT_RESET"
 
 __BASH_PROMPT_SUFFIX="$__BASH_PROMPT$__BASH_PROMPT_FG_LMAGENTA\$$__BASH_PROMPT_SPACE$__BASH_PROMPT_RESET"
 
