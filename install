@@ -1,17 +1,13 @@
 #!/bin/bash
 
-FILES=$(cat <<EOS
-  .bin .bash .bash_profile .bashrc .profile .bash_aliases
-  .gemrc .gitconfig .gitignore_global .inputrc
-  .dircolors .screenrc .vimrc .vim
-EOS
-)
+IGNORES='install,Makefile,README.md'
 
-for file in $(printf '%s' "$FILES"); do
-  SRC="$(pwd)/$file"
-  DST="$HOME/$file"
+# brace展開されないのでevalを使う
+for item in $(eval "ls -A --ignore={$IGNORES}"); do
+  src="$(pwd)/$item"
+  dst="$HOME/$item"
 
-  [[ -e "$DST" || -L "$DST" ]] && rm -rf "$DST"
+  [[ -e "$dst" || -L "$dst" ]] && rm -rf "$dst"
 
-  ln -s "$SRC" "$DST"
+  ln -s "$src" "$dst"
 done
