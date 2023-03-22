@@ -19,3 +19,7 @@
 
 [commit]
 	template = ~/.gitmessage
+
+[submodule]
+	recurse = true
+
