@@ -1,9 +1,6 @@
 #!/bin/bash
 
-IGNORES='install,Makefile,README.md'
-
-# brace展開されないのでevalを使う
-for item in $(eval "ls -A --ignore={$IGNORES}"); do
+for item in $(ls -A | grep '^\.'); do
   src="$(pwd)/$item"
   dst="$HOME/$item"
 
