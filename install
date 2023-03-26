@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for item in $(ls -A | grep '^\.' | grep -v '.git'); do
+for item in $(ls -A | awk -F/ '{print $1}' | grep '^\.' | grep -v '^.git$'); do
   src="$(pwd)/$item"
   dst="$HOME/$item"
 

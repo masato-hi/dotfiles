@@ -11,6 +11,8 @@ export EDITOR
 export LC_ALL=en_US.UTF-8
 export PATH=/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
+[[ -d "/opt/homebrew/bin" ]] && export PATH=/opt/homebrew/bin:$PATH
+
 [[ -f "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 [[ -f "$HOME/.bash/rc/prompt.bash" ]] && source "$HOME/.bash/rc/prompt.bash"
 [[ -f "$HOME/.bash/rc/completion.bash" ]] && source "$HOME/.bash/rc/completion.bash"
