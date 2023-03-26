@@ -1,2 +1,2 @@
 
-[[ -n "$ASDF_DIR" && -n "$(asdf which go > /dev/null 2>&1)" ]] && export "$(asdf env go | grep '^PATH')"
+[[ -n "$ASDF_DIR" && -n "$(asdf which go 2>/dev/null)" ]] && export "$(asdf env go | grep '^PATH')"
