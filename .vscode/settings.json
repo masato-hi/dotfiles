@@ -1,0 +1,7 @@
+{
+  "files.associations": {
+    "_gitconfig": "properties",
+    "_gitignore_global": "gitignore",
+    "_gitmessage": "plaintext"
+  }
+}

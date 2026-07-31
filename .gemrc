@@ -1,5 +1,0 @@
-gem: --no-ri --no-rdoc
-ssl_verify_mode: 1
-install: --no-document
-update: --no-document
-

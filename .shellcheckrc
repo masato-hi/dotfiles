@@ -1,0 +1,7 @@
+# Can't follow non-constant source. Use a directive to specify location
+# sourceで読み込む対象のパスが定数ではない場合にエラーになる
+disable=SC1090
+
+# Not following
+# ファイルが見つからない場合にエラーになる
+disable=SC1091

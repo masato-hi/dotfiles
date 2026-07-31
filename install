@@ -1,10 +1,33 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-for item in $(ls -A | awk -F/ '{print $1}' | grep '^\.' | grep -v '^.git$'); do
-  src="$(pwd)/$item"
-  dst="$HOME/$item"
+set -eu
 
-  [[ -e "$dst" || -L "$dst" ]] && rm -rf "$dst"
+# bash
+ln -sfT "$PWD/_bash" "$HOME/.bash"
+ln -sf "$PWD/_bash_aliases" "$HOME/.bash_aliases"
+ln -sf "$PWD/_bash_profile" "$HOME/.bash_profile"
+ln -sf "$PWD/_inputrc" "$HOME/.inputrc"
 
-  ln -s "$src" "$dst"
-done
+# git
+ln -sf "$PWD/_gitconfig" "$HOME/.gitconfig"
+ln -sf "$PWD/_gitignore_global" "$HOME/.gitignore_global"
+ln -sf "$PWD/_gitmessage" "$HOME/.gitmessage"
+
+# vim
+ln -sf "$PWD/_vimrc" "$HOME/.vimrc"
+
+# ruby
+ln -sf "$PWD/_gemrc" "$HOME/.gemrc"
+
+# screen
+ln -sf "$PWD/_screenrc" "$HOME/.screenrc"
+
+# bash completions
+[[ -f "$PWD/install_completions" ]] && bash "$PWD/install_completions"
+
+# backup original ~/.bashrc
+if [ -f "$HOME/.bashrc" ] && [ ! -L "$HOME/.bashrc" ]; then
+  mv "$HOME/.bashrc" "$HOME/.bashrc.$(date +"%Y%m%d%H%M%S")"
+fi
+
+ln -sf "$PWD/_bashrc" "$HOME/.bashrc"
