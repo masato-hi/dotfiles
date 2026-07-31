@@ -50,8 +50,8 @@ __BASH_PROMPT_PREFIX=$(printf "%s%s%s%s%s%s%s" \
 
 __BASH_PROMPT_INTERFIX=''
 
-if [ -f "$HOME/.bash_completion.d/git-prompt.sh" ]; then
-    source "$HOME/.bash_completion.d/git-prompt.sh"
+if [ -f "$HOME/.bash_completion/git-prompt.sh" ]; then
+    source "$HOME/.bash_completion/git-prompt.sh"
     export GIT_PS1_SHOWDIRTYSTATE=1
     __BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_RED\$(__git_ps1 \"(%s)\")$__BASH_PROMPT_RESET"
 fi

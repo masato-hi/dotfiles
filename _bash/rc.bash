@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 COMMANDS=(
+  "completion.bash"
   "prompt.bash"
   "ls.bash"
   "path.bash"

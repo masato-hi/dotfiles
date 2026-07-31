@@ -6,14 +6,18 @@ alias df='df -h'
 alias du='du -h'
 alias sudo='sudo -H'
 
-[[ -n "$(which parallel-ssh)" ]] && alias pssh='parallel-ssh'
-[[ -n "$(which gsed)" ]] && alias sed='gsed'
-[[ -n "$(which gawk)" ]] && alias gawk='gawk'
-[[ -n "$(which gfind)" ]] && alias find='gfind'
+case "$(uname -s)" in
+  "Linux")
+    [[ -n "$(type -P xdg-open)" ]] && alias open='xdg-open'
+    ;;
+  "Darwin")
+    [[ -n "$(type -P gsed)" ]] && alias sed='gsed'
+    [[ -n "$(type -P gawk)" ]] && alias gawk='gawk'
+    [[ -n "$(type -P gfind)" ]] && alias find='gfind'
+    ;;
+esac
 
-[[ ! "$(uname)" == "Linux" ]] && alias ls='ls -GF'
-
-[[ -n "$(which xdg-open)" ]] && alias open='xdg-open'
+[[ -n "$(type -P parallel-ssh)" ]] && alias pssh='parallel-ssh'
 
 if [ -x /usr/bin/dircolors ]; then
     if [ -r ~/.dircolors ]; then

@@ -6,7 +6,7 @@ HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S  ";
 HISTSIZE=2000
 HISTIGNORE=ls:history:ps:vmstat:iostat:pwd:exit
 FIGNORE=".exe:.bat"
-EDITOR="$(which vim)"
+EDITOR="$(type -P vim)"
 export HISTTIMEFORMAT
 export HISTSIZE
 export HISTIGNORE
@@ -15,9 +15,8 @@ export EDITOR
 export LC_ALL=en_US.UTF-8
 export PATH=/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
-[[ -f "$HOME/.bash/completion.bash" ]] && source "$HOME/.bash/completion.bash"
-[[ -f "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 [[ -f "$HOME/.bash/rc.bash" ]] && source "$HOME/.bash/rc.bash"
+[[ -f "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 
 # command-line tools
 [[ -f "$HOME/.bash/tools.bash" ]] && source "$HOME/.bash/tools.bash"
