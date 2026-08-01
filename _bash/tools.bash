@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
 
-TOOLS=(
-  "homebrew.bash"
-  "direnv.bash"
-  "mise.bash"
-  "cargo.bash"
-  "go.bash"
-  "deno.bash"
-  "flutter.bash"
-  "android-sdk.bash"
-)
+__load_bash_tools() {
+  local tools=(
+    "op.bash"
+    "homebrew.bash"
+    "direnv.bash"
+    "mise.bash"
+    "cargo.bash"
+    "go.bash"
+    "deno.bash"
+    "flutter.bash"
+    "android-sdk.bash"
+    "ansible.bash"
+  )
 
-for tool in "${TOOLS[@]}"; do
-  [[ -f "$HOME/.bash/tools/$tool" ]] && source "$HOME/.bash/tools/$tool"
-done
+  for tool in "${tools[@]}"; do
+    [[ -f "$HOME/.bash/tools/$tool" ]] && source "$HOME/.bash/tools/$tool"
+  done
+}
+
+__load_bash_tools
