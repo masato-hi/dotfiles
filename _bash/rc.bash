@@ -3,7 +3,6 @@
 __load_bash_completions(){
   local commands=(
     "completion.bash"
-    "prompt.bash"
     "ls.bash"
     "path.bash"
     "prompt.bash"

@@ -3,7 +3,8 @@
 set -eu
 
 # bash
-ln -sfT "$PWD/_bash" "$HOME/.bash"
+[[ -L "$HOME/.bash" ]] && unlink "$HOME/.bash"
+ln -s "$PWD/_bash" "$HOME/.bash"
 ln -sf "$PWD/_bash_aliases" "$HOME/.bash_aliases"
 ln -sf "$PWD/_bash_profile" "$HOME/.bash_profile"
 ln -sf "$PWD/_inputrc" "$HOME/.inputrc"

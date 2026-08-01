@@ -5,7 +5,7 @@ __install_completion() {
   name="$1"
   url="$2"
   path="$HOME/.bash_completion/$name"
-  curl --silent -L -o "$path" "$url"
+  curl --silent --fail --show-error -L -o "$path" "$url"
   chmod +x "$path"
 }
 
