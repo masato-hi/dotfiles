@@ -6,6 +6,8 @@ defencoding utf8
 encoding utf8 utf8
 escape ^Bb
 bind w remove
+bind ^x
+bind x
 altscreen on
 term screen-256color
 termcapinfo xterm* ti@:te@
