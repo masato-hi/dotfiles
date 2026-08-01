@@ -2,6 +2,7 @@
 
 __load_bash_tools() {
   local tools=(
+    "vault.bash"
     "op.bash"
     "homebrew.bash"
     "direnv.bash"
