@@ -12,6 +12,7 @@ __load_bash_tools() {
     "deno.bash"
     "flutter.bash"
     "android-sdk.bash"
+    "uv.bash"
     "ansible.bash"
   )
 
