@@ -4,13 +4,15 @@ __install_completion() {
   set -eu
   name="$1"
   url="$2"
-  path="$HOME/.bash_completion/$name"
+  path="$HOME/.local/share/bash-completion/completions/$name"
   curl --silent --fail --show-error -L -o "$path" "$url"
-  chmod +x "$path"
+  chmod -x "$path"
 }
 
-[[ ! -d "$HOME/.bash_completion" ]] && mkdir "$HOME/.bash_completion"
+[[ ! -d "$HOME/.local/share/bash-completion/completions" ]] && mkdir "$HOME/.local/share/bash-completion/completions"
 
-__install_completion "git-completion.bash" "https://raw.githubusercontent.com/git/git/refs/heads/master/contrib/completion/git-completion.bash"
+# ファイル名が "${cmd}" または "${cmd}.bash" ならbash-completionによって遅延ロードされる
+
+__install_completion "git.bash" "https://raw.githubusercontent.com/git/git/refs/heads/master/contrib/completion/git-completion.bash"
 __install_completion "git-prompt.sh" "https://raw.githubusercontent.com/git/git/refs/heads/master/contrib/completion/git-prompt.sh"
-__install_completion "docker.sh" "https://raw.githubusercontent.com/docker/cli/refs/heads/master/contrib/completion/bash/docker"
+__install_completion "docker.bash" "https://raw.githubusercontent.com/docker/cli/refs/heads/master/contrib/completion/bash/docker"
