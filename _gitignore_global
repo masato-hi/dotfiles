@@ -2,8 +2,17 @@
 *~
 *history
 *.log
+*.swp
+
+# Docker
 docker-compose.override.yml
+
+# mise
 # miseをプロジェクトで使う場合はgit add -fを使ってgit管理する
 mise.toml
 .mise.toml
 .tool-versions
+
+# dotenv
+.env
+.env.*
