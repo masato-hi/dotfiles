@@ -32,3 +32,11 @@ if [ -f "$HOME/.bashrc" ] && [ ! -L "$HOME/.bashrc" ]; then
 fi
 
 ln -sf "$PWD/_bashrc" "$HOME/.bashrc"
+
+cat <<-EOS
+Success!
+
+Please configure your Git user information.
+  git config -f ~/.gitconfig.local user.name masato.hirahata
+  git config -f ~/.gitconfig.local user.email masato.hirahata@gmail.com
+EOS

@@ -1,20 +1,22 @@
+# vim: noexpandtab:ts=4
+
 [color]
-ui = auto
+	ui = auto
 
 [push]
-default = current
+	default = current
 
 [merge]
-ff = true
+	ff = true
 
 [core]
-excludesfile = ~/.gitignore_global
+	excludesfile = ~/.gitignore_global
 
 [include]
-path = ~/.gitconfig.local
+	path = ~/.gitconfig.local
 
 [commit]
-template = ~/.gitmessage
+	template = ~/.gitmessage
 
 [submodule]
-recurse = true
+	recurse = true

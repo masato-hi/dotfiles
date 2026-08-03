@@ -3,3 +3,7 @@
 *history
 *.log
 docker-compose.override.yml
+# miseをプロジェクトで使う場合はgit add -fを使ってgit管理する
+mise.toml
+.mise.toml
+.tool-versions
