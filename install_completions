@@ -9,7 +9,7 @@ __install_completion() {
   chmod -x "$path"
 }
 
-[[ ! -d "$HOME/.local/share/bash-completion/completions" ]] && mkdir "$HOME/.local/share/bash-completion/completions"
+[[ ! -d "$HOME/.local/share/bash-completion/completions" ]] && mkdir -p "$HOME/.local/share/bash-completion/completions"
 
 # ファイル名が "${cmd}" または "${cmd}.bash" ならbash-completionによって遅延ロードされる
 
