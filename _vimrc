@@ -61,6 +61,9 @@ set whichwrap=b,s,<,>,[,]
 set list
 set listchars=tab:>\ ,trail:_
 
+" マウスでVISUALモードにならないようにする
+set mouse-=a
+
 " Ctrl+Nでnumber/nonumberを切り替え
 nnoremap <C-n> :set nonumber!<CR>
 
