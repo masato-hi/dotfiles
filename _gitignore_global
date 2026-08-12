@@ -16,3 +16,7 @@ mise.toml
 # dotenv
 .env
 .env.*
+
+# vscode
+.vscode/
+*.code-workspace
