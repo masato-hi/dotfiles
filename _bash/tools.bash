@@ -7,6 +7,7 @@ __load_bash_tools() {
     "homebrew.bash"
     "direnv.bash"
     "mise.bash"
+    "vscode.bash"
     "cargo.bash"
     "go.bash"
     "deno.bash"
