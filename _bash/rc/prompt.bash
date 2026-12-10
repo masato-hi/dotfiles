@@ -76,5 +76,6 @@ __prompt_sp() {
 if [[ "$(declare -p PROMPT_COMMAND 2>/dev/null)" == "declare -a"* ]]; then
     PROMPT_COMMAND=("__prompt_sp" "${PROMPT_COMMAND[@]}")
 else
-    PROMPT_COMMAND=("__prompt_sp${PROMPT_COMMAND:+;${PROMPT_COMMAND[@]}}")
+    # shellcheck disable=SC2178,SC2128
+    PROMPT_COMMAND="__prompt_sp${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 fi
