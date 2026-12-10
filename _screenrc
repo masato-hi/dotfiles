@@ -17,3 +17,10 @@ defnonblock 5
 shelltitle "$ |bash"
 caption splitonly '%3n %t'
 hardstatus alwayslastline '%{.bW}%-w%{.yk}%n %t%{-}%+w %=%{..G} %H %{..Y} %Y %m/%d %C%a '
+
+# screenは「列を変えずに1行下へ」の移動にterminfoのcud1を使う。
+# xterm系やscreen系ではcud1はLFであり、経路の途中で端末の出力が加工されLFがCR+LFに変換されると、カーソルが行頭に戻ってしまう。
+# doをCSI B(\E[B)に変え、改行の変換に左右されないエスケープシーケンスで下へ移動させる。
+# (tmuxは行をまたぐ移動の多くを絶対位置指定で行うため、この影響を受けにくい)
+# ※ CSI(Control Sequence Introducer)は、「ここから制御シーケンスが始まる」ことを示す記号。
+termcapinfo xterm*|screen* 'do=\E[B'
