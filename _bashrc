@@ -15,6 +15,9 @@ export EDITOR
 export LC_ALL=en_US.UTF-8
 export PATH=/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 
+# ターミナルマルチプレクサのキーバインドと衝突しないよう無効にする
+bind '"\C-t": nop' # transpose
+
 [[ -f "$HOME/.bash/rc.bash" ]] && source "$HOME/.bash/rc.bash"
 [[ -f "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 
