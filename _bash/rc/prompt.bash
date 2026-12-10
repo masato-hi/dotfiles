@@ -18,7 +18,6 @@ __BASH_PROMPT_FG_LMAGENTA="\[$(tput setaf 13)\]"
 __BASH_PROMPT_FG_LCYAN="\[$(tput setaf 14)\]"
 __BASH_PROMPT_FG_LWHITE="\[$(tput setaf 15)\]"
 
-__BASH_PROMPT_BG_RESET="\[$(tput setab 9)\]"
 __BASH_PROMPT_BOLD="\[$(tput bold)\]"
 __BASH_PROMPT_UNDERLINED="\[$(tput smul)\]"
 __BASH_PROMPT_RESET="\[$(tput sgr0)\]"
@@ -63,6 +62,19 @@ function __virtualenv_ps1() {
 
 __BASH_PROMPT_INTERFIX="$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_FG_GREEN\$(__virtualenv_ps1)$__BASH_PROMPT_RESET"
 
-__BASH_PROMPT_SUFFIX="$__BASH_PROMPT$__BASH_PROMPT_FG_LMAGENTA\$$__BASH_PROMPT_SPACE$__BASH_PROMPT_RESET"
+__BASH_PROMPT_SUFFIX="$__BASH_PROMPT_FG_LMAGENTA\$$__BASH_PROMPT_SPACE$__BASH_PROMPT_RESET"
 
 export PS1="$__BASH_PROMPT_PREFIX$__BASH_PROMPT_INTERFIX$__BASH_PROMPT_SUFFIX"
+
+# 直前の出力が改行で終わっていない場合に、プロンプトを次の行へ送る（zsh の PROMPT_SP 相当）。
+__prompt_sp() {
+    local status=$?
+    printf '%*s\r' "${COLUMNS:-80}" ''
+    return "$status"
+}
+
+if [[ "$(declare -p PROMPT_COMMAND 2>/dev/null)" == "declare -a"* ]]; then
+    PROMPT_COMMAND=("__prompt_sp" "${PROMPT_COMMAND[@]}")
+else
+    PROMPT_COMMAND=("__prompt_sp${PROMPT_COMMAND:+;${PROMPT_COMMAND[@]}}")
+fi
